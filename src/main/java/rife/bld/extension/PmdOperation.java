@@ -207,7 +207,7 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
      */
     public PmdOperation defaultLanguageVersions(LanguageVersion... languageVersions) {
         ObjectTools.requireNotEmpty(languageVersions, "defaultLanguageVersion");
-        defaultLanguageVersions_.addAll(List.of(languageVersions));
+        defaultLanguageVersions_.addAll(Arrays.asList(languageVersions));
         return this;
     }
 
@@ -294,7 +294,7 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
      */
     public PmdOperation excludes(Path... paths) {
         ObjectTools.requireNotEmpty(paths, "excludes");
-        excludes_.addAll(List.of(paths));
+        excludes_.addAll(Arrays.asList(paths));
         return this;
     }
 
@@ -566,7 +566,7 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
      */
     public PmdOperation inputPaths(Path... paths) {
         ObjectTools.requireNotEmpty(paths, INPUT_PATHS);
-        inputPaths_.addAll(List.of(paths));
+        inputPaths_.addAll(Arrays.asList(paths));
         return this;
     }
 
@@ -780,7 +780,7 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
      */
     public PmdOperation relativizeRoots(Path... roots) {
         ObjectTools.requireNotEmpty(roots, RELATIVIZE_ROOTS);
-        relativizeRoots_.addAll(List.of(roots));
+        relativizeRoots_.addAll(Arrays.asList(roots));
         return this;
     }
 
@@ -993,7 +993,7 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
      */
     public PmdOperation ruleSets(String... ruleSets) {
         TextTools.requireNotBlank("ruleSets", ruleSets);
-        ruleSets_.addAll(List.of(ruleSets));
+        ruleSets_.addAll(Arrays.asList(ruleSets));
         return this;
     }
 
