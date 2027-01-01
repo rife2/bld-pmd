@@ -34,7 +34,7 @@ public class PmdOperationBuild extends Project {
     public PmdOperationBuild() {
         pkg = "rife.bld.extension";
         name = "bld-pmd";
-        version = version(1, 8, 0, "SNAPSHOT");
+        version = version(1, 8, 0);
 
         javaRelease = 17;
 
