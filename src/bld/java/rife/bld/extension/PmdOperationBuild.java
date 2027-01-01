@@ -34,7 +34,7 @@ public class PmdOperationBuild extends Project {
     public PmdOperationBuild() {
         pkg = "rife.bld.extension";
         name = "bld-pmd";
-        version = version(1, 7, 4);
+        version = version(1, 8, 0, "SNAPSHOT");
 
         javaRelease = 17;
 
@@ -47,7 +47,7 @@ public class PmdOperationBuild extends Project {
         var junit = version(6, 1, 3);
         scope(compile)
                 .include(dependency("com.uwyn.rife2", "bld-extensions-tools",
-                        version(1, 6, 2)))
+                        version(1, 7, 0)))
                 .include(dependency("com.uwyn.rife2", "bld", version(3, 1, 0)))
                 .include(dependency("net.sourceforge.pmd", "pmd-java", pmd));
         scope(provided)
