@@ -1,0 +1,16 @@
+{
+    "mcpServers": {
+        "bld-pmd": {
+            "command": "java",
+            "args": [
+                "-jar",
+                "lib/bld/bld-wrapper.jar",
+                "./bld",
+                "--build",
+                "rife.bld.extension.PmdOperationBuild",
+                "--use-stderr",
+                "mcp"
+            ]
+        }
+    }
+}

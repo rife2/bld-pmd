@@ -440,7 +440,6 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
      * {@code /pmd/pmd-report.txt}, if not already set</li>
      * <li>{@link #reportFormat(String) reportFormat}={@code text}</li>
      * <li>{@link #minimumPriority(RulePriority) minimumPriority}={@link RulePriority#LOW}</li>
-     * <li>{@link #ruleSets(JavaRules...) ruleSets}={@link JavaRules#QUICK_START}, if not already set</li>
      * <li>{@link #suppressedMarker(String) suppressedMarker}={@code NOPMD}</li>
      * <li>{@link #threads(int) threads}=1</li>
      * </ul>
@@ -455,9 +454,6 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
         ObjectTools.requireNonNull(project, "fromProject");
         if (inputPaths_.isEmpty()) {
             inputPaths(project.srcMainDirectory(), project.srcTestDirectory());
-        }
-        if (ruleSets_.isEmpty()) {
-            ruleSets(JavaRules.QUICK_START);
         }
         if (cache_ == null) {
             cache_ = IOTools.resolveFile(project.buildDirectory(), PMD_DIR, PMD_DIR + "-cache").toPath();
@@ -681,9 +677,12 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
             var report = pmd.performAnalysisAndCollectReport();
 
             if (canLog(Level.INFO)) {
-
                 logger.info(() -> INPUT_PATHS + inputPaths_);
-                logger.info(() -> RULE_SETS + ruleSets_);
+                if (!ruleSets_.isEmpty()) {
+                    logger.info(() -> RULE_SETS + ruleSets_);
+                } else {
+                    logger.info(() -> RULE_SETS + " defaulted to " + JavaRules.QUICK_START.getCategory());
+                }
             }
 
             var violations = report.getViolations();
@@ -968,12 +967,16 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
 
     /**
      * Returns the rule set paths.
+     * <p>
+     * If no rule sets have been configured, {@link JavaRules#QUICK_START} is used by default when
+     * the analysis configuration is created.
      *
      * @return the rule sets
      * @see #ruleSets(String...)
      * @see #ruleSets(Collection)
      * @see #ruleSets(JavaRules...)
      * @see #ruleSetsRules(Collection)
+     * @see JavaRules#QUICK_START
      */
     public Set<String> ruleSets() {
         return ruleSets_;
@@ -1110,6 +1113,8 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
 
     /**
      * Creates a new PMD configuration initialized from this operation.
+     * <p>
+     * If no rule sets have been configured, {@link JavaRules#QUICK_START} is used by default.
      *
      * @return a fully configured {@link PMDConfiguration}
      * @throws NullPointerException     if the {@link #inputPaths() input path} is {@code null} or contains
@@ -1168,7 +1173,11 @@ public class PmdOperation extends AbstractOperation<PmdOperation> {
         config.setReportFormat(reportFormat_);
         config.setReportProperties(reportProperties_);
 
-        config.setRuleSets(List.copyOf(ruleSets_));
+        if (ruleSets_.isEmpty()) {
+            config.setRuleSets(List.of(JavaRules.QUICK_START.getCategory()));
+        } else {
+            config.setRuleSets(List.copyOf(ruleSets_));
+        }
 
         config.setShowSuppressedViolations(showSuppressed_);
         config.setSourceEncoding(encoding_);

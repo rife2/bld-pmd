@@ -839,7 +839,9 @@ class PmdOperationTest {
             void ruleSetsWithDefault() {
                 var pmd = new PmdOperation().fromProject(new BaseProject());
 
-                assertThat(pmd.ruleSets()).containsExactly(JavaRules.QUICK_START.getCategory());
+                assertThat(pmd.ruleSets()).isEmpty();
+                assertThat(pmd.initConfiguration().getRuleSetPaths())
+                        .containsExactly(JavaRules.QUICK_START.getCategory());
             }
 
             @Test
