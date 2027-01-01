@@ -17,7 +17,7 @@ For more information, please refer to the [extensions](https://github.com/rife2/
 
 ## Check Source with PMD
 
-To check the project's source code using the default [Java Quickstart](https://docs.pmd-code.org/latest/pmd_rules_java.html) configuration, add the following to your build file:
+To check the project's source code using the default [Java Quickstart](https://docs.pmd-code.org/latest/pmd_rules_java.html) configuration, which is used automatically when no rule sets are configured, add the following to your build file:
 
 ```java
 @BuildCommand(summary = "Checks source code with PMD")
@@ -43,7 +43,7 @@ Compilation finished successfully.
 Sep 17, 2026 8:47:54 AM rife.bld.extension.PmdOperation execute
 INFO: Running PMD analysis...
 Sep 17, 2026 8:47:55 AM rife.bld.extension.PmdOperation performAnalysis
-INFO: inputPaths[/home/dev/readme/src/main, /home//dev/readme/src/test]
+INFO: inputPaths[/home/dev/readme/src/main, /home/dev/readme/src/test]
 Sep 17, 2026 8:47:55 AM rife.bld.extension.PmdOperation performAnalysis
 INFO: ruleSets[rulesets/java/quickstart.xml]
 Sep 17, 2026 8:47:55 AM rife.bld.extension.PmdOperation printViolations
@@ -56,16 +56,16 @@ Sep 17, 2026 8:47:55 AM rife.bld.extension.PmdOperation performAnalysis
 INFO: 122 rules were checked.
 ```
 
-To check the main source directory using a custom ruleset, [Java Error Prone](https://docs.pmd-code.org/latest/pmd_rules_java.html#error-prone) configuration, and failing on any violation.
+To check only the main source directory using a custom ruleset, the [Java Error Prone](https://docs.pmd-code.org/latest/pmd_rules_java.html#error-prone) configuration, and fail on any violation:
 
 ```java
 @BuildCommand(value = "pmd-main", summary = "Checks main source code with PMD")
 public void pmdMain() throws Exception {
     new PmdOperation()
+            .fromProject(this)
             .failOnViolation(true)
             .inputPaths(srcMainDirectory())
             .ruleSets("config/pmd.xml", "category/java/errorprone.xml")
-            .fromProject(new BaseProject())
             .execute();
 }
 ```
@@ -75,4 +75,5 @@ public void pmdMain() throws Exception {
 ```
 
 ## API Reference
+
 Please check the [PmdOperation documentation](https://rife2.github.io/bld-pmd/rife/bld/extension/PmdOperation.html#method-summary) for all available configuration options.
